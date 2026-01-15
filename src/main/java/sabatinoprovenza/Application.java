@@ -95,19 +95,15 @@ public class Application {
         //ES4
         OptionalDouble averageImports =
                 orders.stream()
-
-                        .mapToDouble(order -> {
-                            double total = 0;
-                            for (Product product : order.getProducts()) total += product.getPrice();
-                            return total;
-                        })
+                        .mapToDouble(o -> o.getProducts().stream().mapToDouble((p -> p.getPrice())).sum())
                         .average();
+
         if (averageImports.isPresent())
             System.out.println("ESERCIZIO 4: Media importi degli ordini: " + averageImports.getAsDouble() + "€");
 
 
         //ES5
-        Map<String, Double> priceSumForCategory = products.stream().collect(Collectors.groupingBy(Product -> Product.getCategory(), Collectors.summingDouble(Product -> Product.getPrice())));
+        Map<String, Double> priceSumForCategory = products.stream().collect(Collectors.groupingBy(p -> p.getCategory(), Collectors.summingDouble(p -> p.getPrice())));
 
         priceSumForCategory.forEach((catecory, total) -> System.out.println("ESERCIZIO 5: " + catecory + "---" + total + "€"));
     }
