@@ -97,13 +97,8 @@ public class Application {
                 orders.stream()
 
                         .mapToDouble(order -> {
-
                             double total = 0;
-
-                            for (Product product : order.getProducts()) {
-                                total += product.getPrice();
-                            }
-
+                            for (Product product : order.getProducts()) total += product.getPrice();
                             return total;
                         })
                         .average();
